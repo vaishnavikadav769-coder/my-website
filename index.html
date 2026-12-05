@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vaishnavi Kadava — AIML Student & Developer</title>
+  <meta name="description" content="Portfolio and blog of Vaishnavi Kadava, 2nd-year AIML student at Zeal College of Engineering and Research." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== Header / Navigation ===== -->
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="#home" class="logo">vaishnavi<span>.</span></a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero container" id="home">
+      <p class="eyebrow">Hi, I'm Vaishnavi 👋</p>
+      <h1>I'm learning to build <em>intelligent</em> <br />things — and writing about it.</h1>
+      <p class="hero-text">
+        2nd-year student in Artificial Intelligence &amp; Machine Learning at
+        Zeal College of Engineering and Research, Pune. I enjoy turning ideas into
+        working projects with Python, ML and the web.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">See my work</a>
+        <a href="#blog" class="btn btn-ghost">Read the blog</a>
+      </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section class="section container reveal" id="about">
+      <h2 class="section-title">About me</h2>
+      <div class="about-grid">
+        <div class="avatar" aria-hidden="true">VK</div>
+        <div>
+          <p>
+            I'm Vaishnavi Kadava, a 2nd-year student in the Department of
+            Artificial Intelligence &amp; Machine Learning at Zeal College of
+            Engineering and Research, Pune. I love learning how machines learn,
+            and building small projects that put that knowledge to use.
+          </p>
+          <p>This site is where I share my projects and write about what I'm learning along the way.</p>
+          <ul class="skills">
+            <li>Python</li><li>Machine Learning</li><li>NumPy &amp; Pandas</li>
+            <li>Scikit-learn</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Git</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Projects ===== -->
+    <section class="section container reveal" id="projects">
+      <h2 class="section-title">Projects</h2>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="ml">AI / ML</button>
+        <button class="filter-btn" data-filter="web">Web</button>
+        <button class="filter-btn" data-filter="data">Data</button>
+      </div>
+      <div class="project-grid" id="projectGrid"><!-- filled by script.js --></div>
+    </section>
+
+    <!-- ===== Blog ===== -->
+    <section class="section container reveal" id="blog">
+      <h2 class="section-title">Latest posts</h2>
+      <input type="search" id="blogSearch" class="search" placeholder="Search posts…" aria-label="Search blog posts" />
+      <div class="post-list" id="postList"><!-- filled by script.js --></div>
+      <p class="empty" id="noPosts" hidden>No posts match your search.</p>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="section container reveal" id="contact">
+      <h2 class="section-title">Get in touch</h2>
+      <p class="contact-intro">Have a project or just want to say hi? Send a message.</p>
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required />
+          <small class="error"></small>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required />
+          <small class="error"></small>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+          <small class="error"></small>
+        </div>
+        <button type="submit" class="btn btn-primary">Send message</button>
+        <p class="form-success" id="formSuccess" hidden>Thanks! Your message has been sent. ✅</p>
+      </form>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Vaishnavi Kadava · AIML, Zeal College of Engineering and Research. Built with HTML, CSS &amp; JS.</p>
+      <div class="socials">
+        <a href="#" aria-label="GitHub">GitHub</a>
+        <a href="#" aria-label="LinkedIn">LinkedIn</a>
+        <a href="#" aria-label="Twitter">X</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+  <!-- ===== Blog post modal ===== -->
+  <div class="modal" id="postModal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <article class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" data-close aria-label="Close">×</button>
+      <p class="post-meta" id="modalMeta"></p>
+      <h3 id="modalTitle"></h3>
+      <div id="modalBody"></div>
+    </article>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
